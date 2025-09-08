@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package >
+  <metadata>
+    <id>TamAccess</id>
+    <version>$version$</version>
+    <authors>TAM-Tools</authors>
+    <owners>TAM-Tools</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>TamAccess Version $version$</description>
+    <!--iconUrl>file://content/images/A1Nuget.png</iconUrl-->
+    <releaseNotes></releaseNotes>
+    <copyright>Copyright 2017</copyright>
+    <tags>TamAccess</tags>
+    <dependencies>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin\$configuration$\TamAccess.dll" target="lib\net45\" />
+    <file src="bin\$configuration$\TamAccess.pdb" target="lib\net45\" />
+  </files>
+</package>

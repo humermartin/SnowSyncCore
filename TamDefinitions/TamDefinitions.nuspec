@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package >
+  <metadata>
+    <id>$id$</id>
+    <version>$version$</version>
+    <title>$title$</title>
+    <authors>Tam Tools</authors>
+    <owners>Tam Tools</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Tam Definitons</description>
+    <releaseNotes></releaseNotes>
+    <copyright>Copyright 2019</copyright>
+    <tags>Tam Definitions</tags>
+  </metadata>
+    <files>
+    <file src="obj\$configuration$\TamDefinitions.dll" target="lib\net45\" />
+    <file src="obj\$configuration$\TamDefinitions.pdb" target="lib\net45\" />
+  </files>
+
+</package>

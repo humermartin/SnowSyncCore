@@ -1,0 +1,8 @@
+﻿{
+  "ConnectionStrings": {
+    "_TAMAccessEntities": "metadata=res: //*/TamModel.csdl|res://*/TamModel.ssdl|res://*/TamModel.msl;provider=System.Data.SqlClient;provider connection string='data source=VMTAMQP002,2145;initial catalog=TAM_Integration;User Id=TamUpload;password=upload;MultipleActiveResultSets=True;App=EntityFramework'",
+    "TAMAccessEntities": "metadata=res://*/TamModel.csdl|res://*/TamModel.ssdl|res://*/TamModel.msl;provider=System.Data.SqlClient;provider connection string='data source=VMTAMAT002;initial catalog=TAM_TEST;Integrated Security=true;MultipleActiveResultSets=True;App=EntityFramework'"
+  },
+
+  "DatabaseName": "SnowAssetSync"
+}

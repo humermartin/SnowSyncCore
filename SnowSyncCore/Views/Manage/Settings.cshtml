@@ -1,0 +1,770 @@
+﻿@model SnowSyncCore.ViewModels.Manage.AppSettingsViewModel
+
+
+<div class="sidebar">
+    <h2 style="font-weight: bold; font-family: Verdana; margin-top: 35px;">SETTINGS</h2>
+    <ul style="padding: 0; color: transparent">
+        <li><a id="areaGeneral" href="#"><i class="fas fa-home"></i>General</a></li>
+        <li><a id="areaNotification" href="#"><i class="fas fa-envelope"></i>Notification</a></li>
+        <li><a id="areaTamImport" href="#"><i class="fas fa-globe"></i>TAM Import</a></li>
+    </ul>
+</div>
+
+<div class="content">
+
+    <!-- general section -->
+    <div id="sectionGeneral" style="overflow-y: scroll; width: 100%;">
+        <div class="header">General Settings</div>
+        <div class="info">
+            <form asp-controller="Manage" asp-action="UpdateImportSettings" method="post">
+
+                <!-- SnowInstances -->
+                <div id="sectionSnowInstances" class="card" style="width: 98%;">
+                    <div class="card-body">
+                        <h5 class="card-title">Activate AssetSync for ServiceNOW interfaces</h5>
+
+                        <p class="card-text" style="font-size: 14px; text-align: left">
+                            This settings allows you to run the asset-synchronization on selected instances simultanousely.
+                        </p>
+
+                        <hr />
+
+                        <!-- SNOW Instance PROD -->
+                        <div class="input-group input-group-sm" style="height: 40px; margin-top: 30px;">
+                            <div class="input-group-prepend">
+                                <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Service-Now Instance PROD</span>
+                            </div>
+
+                            <div class="input-group-prepend" style="width: 50%">
+
+                                <input type="checkbox"
+                                       class="bootstrap-switch"
+                                       id="snowInstanceProd"
+                                       asp-for="@Model.SnowInstances.SnowInstanceA1Prod"
+                                       data-on-text="On"
+                                       data-off-text="Off"
+                                       data-on-color="success"
+                                       data-off-color="primary"
+                                       data-size="small" />
+
+                            </div>
+                        </div>
+
+                        <!-- SNOW Instance INT -->
+                        <div class="input-group input-group-sm" style="height: 40px;">
+                            <div class="input-group-prepend">
+                                <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Service-Now Instance INT</span>
+                            </div>
+
+                            <div class="input-group-prepend" style="width: 50%">
+
+                                <input type="checkbox"
+                                       class="bootstrap-switch"
+                                       id="snowInstanceInt"
+                                       asp-for="@Model.SnowInstances.SnowInstanceA1Int"
+                                       data-on-text="On"
+                                       data-off-text="Off"
+                                       data-on-color="success"
+                                       data-off-color="primary"
+                                       data-size="small" />
+
+                            </div>
+                        </div>
+
+                        <!-- SNOW Instance KIT -->
+                        <div class="input-group input-group-sm" style="height: 40px; margin-bottom: 40px;">
+                            <div class="input-group-prepend">
+                                <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Service-Now Instance KIT</span>
+                            </div>
+
+                            <div class="input-group-prepend" style="width: 50%">
+
+                                <input type="checkbox"
+                                       class="bootstrap-switch"
+                                       id="snowInstanceKit"
+                                       asp-for="@Model.SnowInstances.SnowInstanceA1Kit"
+                                       data-on-text="On"
+                                       data-off-text="Off"
+                                       data-on-color="success"
+                                       data-off-color="primary"
+                                       data-size="small" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+
+                <!-- Interface Monitoring -->
+                <div id="sectionInterfaceMonitoring" class="card" style="width: 98%;">
+                    <div class="card-body">
+                        <h5 class="card-title">InterfaceMonitoring</h5>
+
+                        <p class="card-text" style="font-size: 14px; text-align: left">
+                            This settings allows you enable the ServiceNow interface monitoring for each asset synchronization.
+                        </p>
+
+                        <hr />
+
+                        <!-- Interface Monitoring to SNOW -->
+                        <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px;">
+                            <div class="input-group-prepend">
+                                <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Service-Now Interface Monitoring</span>
+                            </div>
+
+                            <div class="input-group-prepend" style="width: 50%">
+
+                                <input type="checkbox"
+                                       class="bootstrap-switch"
+                                       id="interfaceMonitoring"
+                                       asp-for="@Model.InterfaceMonitoring"
+                                       data-on-text="On"
+                                       data-off-text="Off"
+                                       data-on-color="success"
+                                       data-off-color="primary"
+                                       data-size="small" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- sectionCreateMasterData-->
+                <div id="sectionCreateMasterData" class="card" style="width: 98%;">
+                    <div class="card-body">
+                        <h5 class="card-title">Create or update ServiceNow Masterdata</h5>
+
+                        <p class="card-text" style="font-size: 14px; text-align: left">
+                            This settings allows you set the flags creating or update ServiceNow Masterdata like User, Location, ProductModel, Asset,.. for each customer.
+                        </p>
+
+                        <hr />
+                        <div class="card">
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-left: 20px; margin-top: 30px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 280px; font-size: 12px;">Enable/Disable MasterData</span>
+                                </div>
+                                <select id="tamCustomerSelect" class="k-textbox" asp-for="TamCustomer" asp-items="Model.TamCustomers" style="font-size: 12px; width: 260px; height: 30px; text-indent: 10%" onchange="TamCustomerOnChange()"></select>
+                            </div>
+
+                            <!-- customer masterdata update settings -->
+                            <div id="tamCustMasterDataSet" class="input-group input-group-sm" style="margin-top: 10px;">
+                                <div class="header" style="width: 100%; margin-bottom: 0px;">
+                                    <span>Masterdata will be updated for selected customer <span id="selCustomer"></span> depending on flag</span>
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; margin-top: 20px; height: 30px;">
+                                        <div class="input-group-prepend" style="margin-top: 10px; width: 50%;">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="enableDisableAllUpdate"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Update - Enable/Disable all</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="margin-top: 10px; width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="enableDisableAllCreate"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Create - Enable/Disable all</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="info" style="width: 100%; margin-right: 20px;">
+
+                                    <input id="selectedCustomerId" type="hidden" asp-for="@Model.CustomerMasterDataUpdate.CustomerId" />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custUserUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.UserUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">User update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custUserCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.UserCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">User create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custManufactererUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ManufactererUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Manufacterer(Company) update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custManufactererCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ManufactererCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Manufacterer(Company) create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%; float: left;">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custCostCenterUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.CostCenterUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="font-size: 12px; line-height: 25px; margin-left: 10px;">CostCenter update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right;">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custCostCenterCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.CostCenterCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="font-size: 12px; line-height: 25px; margin-left: 10px;">CostCenter create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custLocationUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.LocationUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Location update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custLocationCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.LocationCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Location create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custProductCategoryUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ProductCategoryUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">ProductCategory update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custProductCategoryCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ProductCategoryCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">ProductCategory create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custProductModelUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ProductModelUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">ProductModel update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custProductModelCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ProductModelCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">ProductModel create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custStockRoomUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.StockRoomUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">StockRoom update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custStockRoomCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.StockRoomCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">StockRoom create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custAssetUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.AssetUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Asset update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custAssetCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.AssetCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Asset create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custPurchaseOrderUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.PurchaseOrderUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Purchase Order update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custPurchaseOrderCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.PurchaseOrderCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Purchase Order create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custPurchaseOrderLineItemUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.PurchaseOrderLineItemUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Purchase Order update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custPurchaseOrderLineItemCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.PurchaseOrderLineItemCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Purchase Order create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custReceivingSlipUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ReceivingSlipUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Receiving Slip update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custReceivingSlipCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ReceivingSlipCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Receiving Slip create allowed:</span>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="input-group input-group-sm" style="line-height: 15px; margin-bottom: 0px; height: 30px;">
+                                        <div class="input-group-prepend" style="width: 50%">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custReceivingSlipLineUpdateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ReceivingSlipLineUpdateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Receiving Slip update allowed:</span>
+                                        </div>
+                                        <div class="input-group-prepend" style="width: 50%; float: right">
+                                            <input type="checkbox"
+                                                   class="bootstrap-switch"
+                                                   id="custReceivingSlipLineCreateAllowed"
+                                                   asp-for="@Model.CustomerMasterDataUpdate.ReceivingSlipLineCreateAllowed"
+                                                   data-on-text="On"
+                                                   data-off-text="Off"
+                                                   data-on-color="success"
+                                                   data-off-color="primary"
+                                                   data-size="small" />
+                                            <span class="card-title itemLabel" style="width: 250px; font-size: 12px; line-height: 25px; margin-left: 10px;">Receiving Slip create allowed:</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <br />
+                <div class="row" style="margin: 20px">
+                    <div class="col text-center">
+                        <button type="submit" class="card-title btn btn-outline-secondary" id="updateImportSettings" style="font-size: 12px;">Update</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- notification section -->
+    <div id="sectionNotification" style="display: none; overflow-y: scroll; width: 100%;">
+        <div class="header">Notification Settings</div>
+        <div class="info">
+            <form asp-controller="Manage" asp-action="UpdateNotification" method="post">
+                <div>
+                    <div class="card" style="width: 98%;">
+                        <div class="card-body">
+                            <h5 class="card-title">Email Account Settings</h5>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Send Mail<input asp-for="@Model.NotificationSettings.MailSendEnabled" style="margin-left: 20px;" /></span>
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Mail-Server</span>
+                                </div>
+                                <input id="mailServer" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.NotificationSettings.MailServer" style="font-size: 12px; width: 350px; height: 30px;">
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Mail-Server Port</span>
+                                </div>
+                                <input id="mailServerPort" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.NotificationSettings.MailServerPort" style="font-size: 12px; width: 350px; height: 30px;">
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Mailbox UserName</span>
+                                </div>
+                                <input id="mailboxUserName" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.NotificationSettings.MailBoxUserName" style="font-size: 12px; width: 350px; height: 30px;">
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Mailbox Sender</span>
+                                </div>
+                                <input id="mailboxSender" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.NotificationSettings.MailBoxSender" style="font-size: 12px; width: 350px; height: 30px;">
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Smtp UserName</span>
+                                </div>
+                                <input id="smtpUserName" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.NotificationSettings.SmtpUserName" style="font-size: 12px; width: 350px; height: 30px;">
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Smtp Password</span>
+                                </div>
+                                <input id="smtpPassword" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.NotificationSettings.SmtpPassword" style="font-size: 12px; width: 350px; height: 30px;">
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 300px; font-size: 12px;">Use SSL/TLS<input asp-for="@Model.NotificationSettings.UseSsl" style="margin-left: 20px;" /></span>
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin: 20px">
+                                <div class="col text-center">
+                                    <button type="submit" class="btn btn-outline-secondary" id="updateNotification" style="font-size: 12px;">Update</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <br />
+
+        <div class="info">
+            <form asp-controller="Manage" asp-action="UpdateNotificationByType" method="post">
+                <div>
+                    <div class="card" style="width: 98%;">
+                        <div class="card-body">
+                            <h5 class="card-title">Enable/Disable Mail sending by Type</h5>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing Inventar-User:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingInventarUser" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing User:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingUser" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width:200px; font-size: 12px;">Missing CostCenter:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingCostCenter" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing Location:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingLocation" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing Hardware:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingHardware" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing Software:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingSoftware" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing ProductType:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingProductType" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="input-group input-group-sm" style="margin-bottom: 20px; margin-top: 30px; line-height: 15px;">
+                                <div class="input-group-prepend">
+                                    <span class="card-title itemLabel" style="width: 200px; font-size: 12px;">Missing StockRoom:</span>
+                                    <input asp-for="@Model.NotificationByType.MissingStockRom" style="margin-left: 20px;" />
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin: 20px">
+                                <div class="col text-center">
+                                    <button type="submit" class="btn btn-outline-secondary" id="updateNotificationByType" style="font-size: 12px;">Update</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- tam import section -->
+    <div id="sectionTamImport" style="display: none; overflow-y: scroll; width: 100%;">
+        <div class="header">TAM Import Settings</div>
+        <div class="info">
+            <form asp-controller="Manage" asp-action="UpdateTamSettings" method="post">
+                <div>
+
+                    <!-- add customer id's -->
+                    <div class="card" style="width: 98%;">
+                        <div class="card-body">
+
+                            <h6 class="card-title">Add TAM Customer(Id) for Import</h6>
+                            <input id="addTamCustomer" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.TamCustomer" style="font-size: 12px;">
+
+                            <p class="card-text" style="margin-top: 20px; font-size: 12px">@Model.TamCustomerIds</p>
+
+                        </div>
+                    </div>
+
+                    <!-- exclude Tam GeräteType Id's -->
+                    <div class="card" style="width: 98%;">
+                        <div class="card-body">
+
+                            <h6 class="card-title">Exclude TAM GerätType(Id) from Import</h6>
+                            <input id="exclTamModelCategory" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.TamExcludedModelCategory" style="font-size: 12px;">
+
+                            <p class="card-text" style="margin-top: 20px; font-size: 12px">@Model.TamExcludedModelCategories</p>
+
+                        </div>
+                    </div>
+
+                    <!-- exclude Tam Software Geräte Id's -->
+                    <div class="card" style="width: 98%;">
+                        <div class="card-body">
+
+                            <h6 class="card-title">Exclude TAM Software Gerät(Id) from Import</h6>
+                            <input id="exclTamSoftwareGeraet" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.TamExcludedSoftwareModel" style="font-size: 12px;">
+
+                            <p class="card-text" style="margin-top: 20px; font-size: 12px">@Model.TamExcludedSoftwareModels</p>
+
+                        </div>
+                    </div>
+
+                    <!-- exclude Tam Hardware Geräte Id's -->
+                    <div class="card" style="width: 98%;">
+                        <div class="card-body">
+
+                            <h6 class="card-title">Exclude TAM Hardware Gerät(Id) from Import</h6>
+                            <input id="exclTamHardwareGeraet" type="text" class="k-textbox" aria-label="" aria-describedby="basic-addon1" asp-for="@Model.TamExcludedHardwareModel" style="font-size: 12px;">
+
+                            <p class="card-text" style="margin-top: 20px; font-size: 12px">@Model.TamExcludedHardwareModels</p>
+
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin: 20px">
+                        <div class="col text-center">
+                            <button type="submit" class="btn btn-outline-secondary" id="updateTamSettings" style="font-size: 12px;">Update</button>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

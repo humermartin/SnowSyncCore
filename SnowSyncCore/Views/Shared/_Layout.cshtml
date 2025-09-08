@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SNOW SyncCore Management</title>
+
+    <environment include="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/css/bootstrap-switch.min.css" />
+        <link rel="stylesheet" href="~/css/alertify/alertify.min.css" />
+        <link rel="stylesheet" href="~/css/kendo/kendo.common.min.css" />
+        <link rel="stylesheet" href="~/css/kendo/kendo.default.min.css" />
+        <link rel="stylesheet" href="~/css/kendo/kendo.default.mobile.min.css" />
+        <link rel="stylesheet" href="~/css/font-awesome.min.css" />
+        <link rel="stylesheet" href="~/css/style.css" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/bootstrap-switch.min.css" />
+        <link rel="stylesheet" href="~/css/kendo/kendo.common.min.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/kendo/kendo.default.min.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/kendo/kendo.default.mobile.min.css" />
+        <link rel="stylesheet" href="~/css/font-awesome.min.css" />
+        <link rel="stylesheet" href="~/css/style.min.css" asp-append-version="true" />
+    </environment>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark">
+        <div class="w-100 order-1 order-md-0">
+            <div class="container-fluid h-100">
+
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand">SyncCORE</a>
+
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav mr-auto">
+
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <li><a asp-area="" asp-controller="AssetSync" asp-action="Tam" class="navbar-brand" style="font-size: 15px;">Asset-Sync</a></li>
+                            <li><a asp-area="" asp-controller="UserSync" asp-action="Overview" class="navbar-brand" style="font-size: 15px;">User-Sync</a></li>
+                            <li><a asp-area="" asp-controller="Manage" asp-action="Settings" class="navbar-brand" style="font-size: 15px;">Settings</a></li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid h-100 body-content">
+        @RenderBody()
+        <hr />
+        <footer id="footerSection">
+            <p>&copy; @DateTime.Now.Year - A1 SyncCORE. Copyright by ICTS. Version - @typeof(SnowSyncCore.Program).Assembly.GetName().Version</p>
+        </footer>
+    </div>
+
+    <environment include="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/bootstrap/js/bootstrap.js"></script>
+        <script src="~/js/bootstrap-switch.min.js"></script>
+        <script src="~/js/kendo/kendo.all.min.js" asp-append-version="true"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+        <script src="~/js/alertify.js" asp-append-version="true"></script>
+        <script src="~/js/settings.js" asp-append-version="true"></script>
+        <script src="https://kit.fontawesome.com/b99e675b6e.js"></script>
+        <script src="~/js/mapper.js" asp-append-version="true"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/js/bootstrap.min.js"></script>
+        <script src="~/js/bootstrap-switch.min.js"></script>
+        <script src="~/js/kendo/kendo.all.min.js" asp-append-version="true"></script>
+        <script src="~/js/site.min.js" asp-append-version="true"></script>
+        <script src="~/js/alertify.js" asp-append-version="true"></script>
+        <script src="~/js/settings.js" asp-append-version="true"></script>
+        <script src="https://kit.fontawesome.com/b99e675b6e.js"></script>
+        <script src="~/js/mapper.js" asp-append-version="true"></script>
+    </environment>
+
+    @RenderSection("Scripts", required: false)
+    @RenderSection("Styles", required: false)
+</body>
+</html>

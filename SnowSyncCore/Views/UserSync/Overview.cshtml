@@ -1,0 +1,127 @@
+﻿@model SnowSyncCore.ViewModels.RemedyImportViewModel;
+
+@section Styles {
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+}
+
+
+<div class="sidebar">
+    <h2 style="font-weight: bold; font-family: Verdana; margin-top: 35px;">USERSYNC</h2>
+    <ul style="padding: 0; color: transparent">
+        <li><a id="areaCorporateDirectorySync" href="#"><i class="fas fa-user"></i>Corporate Directory</a></li>
+        <li><a id="areaTamUserSync" href="#"><i class="fas fa-user"></i>Tam User</a></li>
+        <li><a id="areaRemedyUserSync" href="#"><i class="fas fa-user"></i>Remedy User</a></li>
+    </ul>
+</div>
+
+<div class="content">
+
+    <!-- corporate directory section -->
+    <div id="sectionCorporateDirectory" style="overflow-y: scroll; width: 100%;">
+        <div class="header">Corporate Directory</div>
+        <div class="info">
+
+        </div>
+    </div>
+
+    <!-- Tam User section-->
+    <div id="sectionTamUser" style="display: none; overflow-y: scroll; width: 100%;">
+        <div class="header">Tam User</div>
+        <div class="info">
+
+        </div>
+    </div>
+
+    <!-- Remedy User section -->
+    <div id="sectionRemedyUserSync" style="display: none; overflow-y: scroll; width: 100%;">
+        <div class="header">Remedy User</div>
+        <div class="info">
+            <div class="card-body" style="padding: 0">
+
+                <div id="remedyUploadHeader" style="font-size: 12px; width: 100%; float: left;">
+                    <h5 class="card-title">Synchronize Remedy exported User to ServiceNOW</h5>
+                    <div style="float: left; width: 50%">
+                        <span class="card-text" style="font-size: 14px; text-align: left">
+                            This settings allows you to import Remedy Users from an Excel File to all Instances in ServiceNOW.
+                        </span>
+                    </div>
+                    <div style="width: 20%; float: right; margin-top: -40px;">
+                        <span><label for="remedyExcelUpload">Upload your specific Remedy Excel-File</label></span>
+                        <br />
+                        <input type="file" id="remedyExcelUpload" onchange="UploadExcel();" style="width: 230px;" />
+                    </div>
+                    <div style="width: 30%; float: right; margin-top: -40px;">
+                        <span><label>Load Stage</label></span>
+                        <br />
+                        <select id="stageIdSelect" class="k-textbox" asp-for="StageId" asp-items="Model.StageIdList" style="font-size: 12px; width: 280px; height: 30px; text-indent: 10%"></select>
+                        <button class="btn btn-sm custHeaderBackground" id="loadStaging" onclick="LoadStage();">Load</button>
+                    </div>
+                </div>
+
+                <br />
+                <br />
+                <hr />
+
+                <div id="collapseRemedyUserSync" style="text-align: center; width: 100%; margin: auto">
+
+                    <div id="remedyUserGrid" style="font-size: 12px;"></div>
+
+                    <script type="text/x-kendo-template" id="importToSnowKendoTemplate">
+                        <div style="width: 100%; overflow: hidden">
+                            <div class="demo-section k-content" style="width: 70%; float:left; background: transparent; margin-left: 20px;">
+                                <h6>Choose ServiceNOW Instance</h6>
+                                <ul class="fieldlist" style="text-align: left;">
+                                    <li>
+                                        <input type="checkbox" id="a1kit" class="k-checkbox" onclick="CheckImportAvailable();">
+                                        <label class="k-checkbox-label" for="a1kit">a1kit</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" id="a1int" class="k-checkbox" onclick="CheckImportAvailable();">
+                                        <label class="k-checkbox-label" for="a1int">a1int</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" id="a1prod" class="k-checkbox" onclick="CheckImportAvailable();">
+                                        <label class="k-checkbox-label" for="a1prod">a1prod</label>
+                                    </li>
+                                </ul>
+                                <div style="float:left; margin-top: -10px;">
+                                    <span class="far fa-play-circle custForeground" style="font-size: 12px;"></span>
+                                    <span class="custForeground" style="font-size: 12px;">Ready for import in ServiceNow</span>
+
+                                    <span class="far fa-stop-circle" style="color: red; font-size: 12px;"></span>
+                                    <span style="color: red; font-size: 12px;">Processing</span>
+
+                                    <span class="far fa-check-circle" style="color: orange; font-size: 12px; margin-left:20px;"></span>
+                                    <span style="color: orange; font-size: 12px;">User exists in ServiceNow</span>
+
+                                    <span class="far fa-question-circle" style="color: red; font-size: 12px; margin-left:20px;"></span>
+                                    <span style="color: red; font-size: 12px;">User with same UserName exits for other company</span>
+
+                                    <span class="far fa-check-circle" style="color: green; font-size: 12px; margin-left:20px;"></span>
+                                    <span style="color: green; font-size: 12px;">User imported in ServiceNow</span>
+                                </div>
+                            </div>
+                            <div style="width: 100%; height: 50%">
+                                <div id="importToSnowId" style="width: 100%; margin-top:50px; display: none;">
+                                    <a href="\\#" class="btn btn-sm custHeaderBackground" id="importToSnow" style="font-size: 12px; color: white; float: right; margin-right: 10px;">Import to ServiceNOW</a>
+                                </div>
+                            </div>
+                            <div style="width: 100%; height: 50%">
+                                <div id="deleteRecordsId" style="width: 100%; margin-top:50px; display: none;">
+                                    <a href="\\#" class="btn btn-sm custHeaderBackground" id="deleteUserRecords" style="font-size: 12px; color: white; float: right; margin-right: 10px;">Remove User(s)</a>
+                                </div>
+                            </div>
+                            <div style="width: 100%; height: 50%">
+                                <div id="clearStageId" style="width: 100%; margin-top:50px;">
+                                    <a href="\\#" class="btn btn-sm custHeaderBackground" id="clearStage" style="font-size: 12px; color: white; float: right; margin-right: 10px;">Clear Stage</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </script>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

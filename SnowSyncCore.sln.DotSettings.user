@@ -1,0 +1,60 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/AssemblyExplorer/XmlDocument/@EntryValue">&lt;AssemblyExplorer&gt;&#xD;
+  &lt;Assembly Path="C:\Git\ServiceNow\ServiceNowRecordCore\ServiceNowRecordCore\bin\Debug\netcoreapp3.1\ServiceNowRecordCore.dll" /&gt;&#xD;
+&lt;/AssemblyExplorer&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=502cea04_002D6a36_002D4136_002Da8ce_002Dc75f45f1d009/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="GetInventarClassAndLastBookingTime" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.GetInventarClassAndLastBookingTime&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.ExecuteTamAssetImportTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=88896adf_002De5a8_002D496b_002Dab0c_002D81c58867d4a5/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="ExecuteTamAssetImportTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Or&gt;&#xD;
+    &lt;And&gt;&#xD;
+      &lt;Or&gt;&#xD;
+        &lt;And&gt;&#xD;
+          &lt;Or&gt;&#xD;
+            &lt;And&gt;&#xD;
+              &lt;TestAncestor&gt;&#xD;
+                &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.ExecuteTamAssetImportTest&lt;/TestId&gt;&#xD;
+                &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.GetInventarClassAndLastBookingTime&lt;/TestId&gt;&#xD;
+              &lt;/TestAncestor&gt;&#xD;
+              &lt;Not&gt;&#xD;
+                &lt;TestAncestor&gt;&#xD;
+                  &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.GetInventarClassAndLastBookingTime&lt;/TestId&gt;&#xD;
+                &lt;/TestAncestor&gt;&#xD;
+              &lt;/Not&gt;&#xD;
+            &lt;/And&gt;&#xD;
+            &lt;TestAncestor&gt;&#xD;
+              &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.TestSimpleDatabaseAccess&lt;/TestId&gt;&#xD;
+            &lt;/TestAncestor&gt;&#xD;
+          &lt;/Or&gt;&#xD;
+          &lt;Not&gt;&#xD;
+            &lt;TestAncestor&gt;&#xD;
+              &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.TestSimpleDatabaseAccess&lt;/TestId&gt;&#xD;
+            &lt;/TestAncestor&gt;&#xD;
+          &lt;/Not&gt;&#xD;
+        &lt;/And&gt;&#xD;
+        &lt;TestAncestor&gt;&#xD;
+          &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.TestSimpleDatabaseAccess&lt;/TestId&gt;&#xD;
+        &lt;/TestAncestor&gt;&#xD;
+      &lt;/Or&gt;&#xD;
+      &lt;Not&gt;&#xD;
+        &lt;TestAncestor&gt;&#xD;
+          &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.TestSimpleDatabaseAccess&lt;/TestId&gt;&#xD;
+        &lt;/TestAncestor&gt;&#xD;
+      &lt;/Not&gt;&#xD;
+    &lt;/And&gt;&#xD;
+    &lt;TestAncestor&gt;&#xD;
+      &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.GetAssetClassification&lt;/TestId&gt;&#xD;
+    &lt;/TestAncestor&gt;&#xD;
+  &lt;/Or&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=aa38c6ac_002De529_002D480c_002Db21e_002Dacc0ed49d807/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="GetBookingDate" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.RunProcessorInMsgTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.TriggerEventProcessorTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.TestM2MCompanyLocationQuery&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::282F3923-220A-440F-AF86-2FDE72BA05E8::.NETCoreApp,Version=v3.1::SnowSyncCoreRepositoryUnitTest.UnitTestDatabaseAccess.ExecuteTamAssetImportTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

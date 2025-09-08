@@ -1,0 +1,12 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+**/bin
+**/obj
+**/.vs
+packages
+/SnowSyncCore/Properties/PublishProfiles/FolderProfile.pubxml.user
+/SnowSyncCore/Properties/PublishProfiles/FolderProfile.pubxml
+/SnowSyncCore/wwwroot/files/RemedyUserRolloutPhase3.xlsx

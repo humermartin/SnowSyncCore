@@ -1,0 +1,66 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29911.84
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SnowSyncCore", "SnowSyncCore\SnowSyncCore.csproj", "{2183A3E4-0249-4AFF-8320-C2D6B81291F1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SnowSyncCoreRepository", "SnowSyncCoreRepository\SnowSyncCoreRepository.csproj", "{B99F12EB-6A01-4FF1-BF9E-33DF6E5E18AE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamAccess", "TamAccess\TamAccess.csproj", "{DA759E72-EA86-4613-B147-4D2090A4A859}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamDefinitions", "TamDefinitions\TamDefinitions.csproj", "{70C8D65D-9E6E-4F01-AD3D-75ECD143A6CC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SnowSyncCoreRepositoryUnitTest", "SnowSyncCoreRepositoryUnitTest\SnowSyncCoreRepositoryUnitTest.csproj", "{282F3923-220A-440F-AF86-2FDE72BA05E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamLogging", "TamLogging\TamLogging.csproj", "{BD4F6D4E-0948-485F-946E-75FF20AB5996}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TamAssetSyncService", "TamAssetSyncService\TamAssetSyncService.csproj", "{F31CC499-65B8-452F-935E-10107FF46885}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{B61FEC39-D703-4A18-AE52-BF6AE8961BB4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2183A3E4-0249-4AFF-8320-C2D6B81291F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2183A3E4-0249-4AFF-8320-C2D6B81291F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2183A3E4-0249-4AFF-8320-C2D6B81291F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2183A3E4-0249-4AFF-8320-C2D6B81291F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B99F12EB-6A01-4FF1-BF9E-33DF6E5E18AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B99F12EB-6A01-4FF1-BF9E-33DF6E5E18AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B99F12EB-6A01-4FF1-BF9E-33DF6E5E18AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B99F12EB-6A01-4FF1-BF9E-33DF6E5E18AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA759E72-EA86-4613-B147-4D2090A4A859}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA759E72-EA86-4613-B147-4D2090A4A859}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA759E72-EA86-4613-B147-4D2090A4A859}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA759E72-EA86-4613-B147-4D2090A4A859}.Release|Any CPU.Build.0 = Release|Any CPU
+		{70C8D65D-9E6E-4F01-AD3D-75ECD143A6CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{70C8D65D-9E6E-4F01-AD3D-75ECD143A6CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{70C8D65D-9E6E-4F01-AD3D-75ECD143A6CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{70C8D65D-9E6E-4F01-AD3D-75ECD143A6CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{282F3923-220A-440F-AF86-2FDE72BA05E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{282F3923-220A-440F-AF86-2FDE72BA05E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{282F3923-220A-440F-AF86-2FDE72BA05E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{282F3923-220A-440F-AF86-2FDE72BA05E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD4F6D4E-0948-485F-946E-75FF20AB5996}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD4F6D4E-0948-485F-946E-75FF20AB5996}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD4F6D4E-0948-485F-946E-75FF20AB5996}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD4F6D4E-0948-485F-946E-75FF20AB5996}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F31CC499-65B8-452F-935E-10107FF46885}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F31CC499-65B8-452F-935E-10107FF46885}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F31CC499-65B8-452F-935E-10107FF46885}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F31CC499-65B8-452F-935E-10107FF46885}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F31CC499-65B8-452F-935E-10107FF46885} = {B61FEC39-D703-4A18-AE52-BF6AE8961BB4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A3F53F62-1911-47E3-AB36-CF8973AA3DD3}
+	EndGlobalSection
+EndGlobal

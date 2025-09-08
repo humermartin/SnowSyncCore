@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e10ecccffe6e44e591ee5327f9c7a27d" Name="Diagramm1" ZoomLevel="88">
+        <EntityTypeShape EntityType="TAMModel.tamBenutzer" Width="1.5" PointX="0.5" PointY="1.5" IsExpanded="false" />
+        <EntityTypeShape EntityType="TAMModel.tamInv_history" Width="1.5" PointX="6.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamInventar" Width="1.5" PointX="4.75" PointY="0.5" IsExpanded="true" />
+        <AssociationConnector Association="TAMModel.FK_inv_history_inventar" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="TAMModel.tamBedarf" Width="1.5" PointX="0.5" PointY="0.5" IsExpanded="false" />
+        <EntityTypeShape EntityType="TAMModel.tamBEDARF_INVENTAR" Width="1.75" PointX="2.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamM_047_benutzer_UIDs" Width="1.875" PointX="0.5" PointY="3" IsExpanded="false" />
+        <EntityTypeShape EntityType="TAMModel.tamM_xxx_InventoryExtension" Width="1.5" PointX="6.75" PointY="0.5" IsExpanded="true" />
+        <AssociationConnector Association="TAMModel.FK_m_xxx_InventoryExtension_inventar" />
+        <EntityTypeShape EntityType="TAMModel.tamGeraet" Width="1.5" PointX="0.5" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamGeraet_typ" Width="1.5" PointX="0.5" PointY="2.25" IsExpanded="false" />
+        <EntityTypeShape EntityType="TAMModel.tamStandort" Width="1.5" PointX="10.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tam_dok_table" Width="1.5" PointX="8.625" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamWF_Instance_Status" Width="1.5" PointX="8.625" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamVertrag" Width="1.5" PointX="2.75" PointY="4.125" />
+        <EntityTypeShape EntityType="TAMModel.tamVertrag_art" Width="1.5" PointX="10.5" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamWartungspartner" Width="1.5" PointX="8.625" PointY="8.25" />
+        <EntityTypeShape EntityType="TAMModel.tamInv_info" Width="1.5" PointX="8.625" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="TAMModel.tamInventarTriggerevents" Width="1.5" PointX="10.5" PointY="10.375" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

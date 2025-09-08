@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <TeamCityBuild>false</TeamCityBuild>
+    <ProjectGuid>{DA759E72-EA86-4613-B147-4D2090A4A859}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TamAccess</RootNamespace>
+    <AssemblyName>TamAccess</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(TEAMCITY_BUILD_PROPERTIES_FILE)' != ''">
+    <TeamCityBuild>true</TeamCityBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Auth\EncodeDecode.cs" />
+    <Compile Include="Auth\TamAuthentication.cs" />
+    <Compile Include="Auth\TamAuthorization.cs" />
+    <Compile Include="Base\Bereich.cs" />
+    <Compile Include="Base\Inv_Info_Status.cs" />
+    <Compile Include="Base\InventarTriggerevents.cs" />
+    <Compile Include="Base\Lager.cs" />
+    <Compile Include="Base\UmBerechtigung.cs" />
+    <Compile Include="Auth\UserContext.cs" />
+    <Compile Include="Base\Bedarf.cs" />
+    <Compile Include="Base\Benutzer.cs" />
+    <Compile Include="Base\BenutzerZusatz.cs" />
+    <Compile Include="Base\Benutzer_UIDs.cs" />
+    <Compile Include="Base\DokTable.cs" />
+    <Compile Include="Base\Firma.cs" />
+    <Compile Include="Base\Genehmigungskette_ablauf.cs" />
+    <Compile Include="Base\Geraet.cs" />
+    <Compile Include="Base\Geraet_Typ.cs" />
+    <Compile Include="Base\Inventar.cs" />
+    <Compile Include="Base\InvHistory.cs" />
+    <Compile Include="Base\Kostenstelle.cs" />
+    <Compile Include="Base\Standort.cs" />
+    <Compile Include="Base\Tam.cs" />
+    <Compile Include="Base\TAMEnums.cs" />
+    <Compile Include="Base\Vertraege.cs" />
+    <Compile Include="Base\WFStatus.cs" />
+    <Compile Include="ext\tamBenutzerExt.cs" />
+    <Compile Include="ext\tamInventar.cs" />
+    <Compile Include="ITamEntity.cs" />
+    <Compile Include="Logic\TamLogic.cs" />
+    <Compile Include="Model\AuthorizationModel.cs" />
+    <Compile Include="Model\Classification.cs" />
+    <Compile Include="Model\InvBookingClass.cs" />
+    <Compile Include="Model\TamColumn.cs" />
+    <Compile Include="Model\TamEntityData.cs" />
+    <Compile Include="Model\TamTable.cs" />
+    <Compile Include="klassifizierung.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="mobilgeraet_gruppe.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="inventar_av.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamLager.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBedarf.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBEDARF_INVENTAR.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBenutzer.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBenutzer_benutzergruppe.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBenutzer_internalflag.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBenutzer_internalflag_overrule.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamBereich.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamFirma.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamGeraet.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamGeraet_benutzergruppe.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamGeraet_typ.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamInventar.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamInventarTriggerevent.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamInv_history.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamInv_info.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamKostenstelle.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamStandortland.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TamLog.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TamModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TamModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TamModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TamModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TamModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="tamM_047_benutzer_UIDs.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamM_firma.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamM_xxx_benutzer_zusatz.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamM_xxx_InventoryExtension.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamStandort.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmbenutzer.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmbenutzerberechtigung.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmberechtigung.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmbereich.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmgruppe.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmgruppebenutzer.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmgruppeberechtigung.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmteam.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmteambenutzer.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmteamberechtigung.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamUmteamgruppe.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamVertrag.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamVertrag_art.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamWartungspartner.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamWebshop_dynprops.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamWebshop_dynprops_saved.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tamWF_Instance_Status.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tam_dok_table.cs">
+      <DependentUpon>TamModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TransferObjects\Demand.cs" />
+    <Compile Include="TransferObjects\Device.cs" />
+    <Compile Include="TransferObjects\Inventory.cs" />
+    <Compile Include="TransferObjects\User.cs" />
+    <Compile Include="Base\WebshopDynprops.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="TamModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>TamModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="TamModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TamModel.edmx</DependentUpon>
+      <LastGenOutput>TamModel.Context.cs</LastGenOutput>
+    </None>
+    <None Include="TamModel.edmx.diagram">
+      <DependentUpon>TamModel.edmx</DependentUpon>
+    </None>
+    <None Include="TamModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TamModel.edmx</DependentUpon>
+      <LastGenOutput>TamModel.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TamDefinitions\TamDefinitions.csproj">
+      <Project>{70c8d65d-9e6e-4f01-ad3d-75ecd143a6cc}</Project>
+      <Name>TamDefinitions</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+  </PropertyGroup>
+  <Target Name="TeamCity" AfterTargets="Build" Condition=" '$(TeamCityBuild)'=='true'">
+    <GetAssemblyIdentity AssemblyFiles="obj\$(ConfigurationName)\$(TargetFileName)">
+      <Output TaskParameter="Assemblies" ItemName="AssemblyIdentity" />
+    </GetAssemblyIdentity>
+    <Message Text="##teamcity[buildNumber '%(AssemblyIdentity.Version)']" />
+  </Target>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <!--
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>-->
+</Project>

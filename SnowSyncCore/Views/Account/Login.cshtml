@@ -1,0 +1,63 @@
+﻿@model SnowSyncCore.ViewModels.LoginViewModel
+
+<br />
+
+<div class="container body-content" align="center">
+
+    <div class="col-xl-10 mb-5 mb-xl-0">
+        <div class="card ktb-var-normal-gradient shadow">
+
+            <div class="card-body">
+
+                <div class="card shadow">
+                    <div class="card-header bg-transparent" style="background-color: #6295AC !important">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h5 class="text-white-50 mb-0 custHeaderColor">Log In</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="col-md-12">
+                            <section id="loginForm">
+                                <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@ViewBag.ReturnUrl" method="post" class="form-horizontal" role="form">
+                                    <div style="width: 300px; text-align: center">
+                                        @Html.AntiForgeryToken()
+                                        <h5>Use a local account to log in.</h5>
+                                        <hr />
+                                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                                        <div class="form-group">
+                                            <div>
+                                                @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @placeholder = "UserName", @style = "font-size:12px;" })
+                                                @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div>
+                                                @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Password", @style = "font-size:12px;" })
+                                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger", @autocomplete = "off" })
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <hr />
+                                            <div class="col-md-10">
+                                                <input type="submit" value="Log in" class="btn btn-outline-secondary" style="font-size: 12px;" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript" src="~/js/site.js"></script>
+
+}

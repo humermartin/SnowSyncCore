@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="TamDefinitions.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="FileUploadRootPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">d:\temp\</Value>
+    </Setting>
+    <Setting Name="PfeifferGeraetTypIdSubordinates" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">540, 577, 545, 718, 717, 562, 574, 553, 569, 571, 535, 656, 570, 568, 567, 572</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
